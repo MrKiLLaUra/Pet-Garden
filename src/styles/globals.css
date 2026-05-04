@@ -1,0 +1,155 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette adapted from the Pet Garden logo (deep evergreen + warm off-white) */
+  --cream:   #F7F7F2; /* page background */
+  --warm:    #EEF1EC; /* section backgrounds */
+
+  /* "Orange" variables are used as the primary accent across the site. */
+  --orange:  #2F3F38;  /* evergreen */
+  --orange2: #25332E;  /* deeper evergreen (hover) */
+
+  /* "Yellow" is used for borders / highlight accents. */
+  --yellow:  #D9D6C8; /* warm off-white / parchment */
+
+  /* Greens used for secondary accents */
+  --green:   #7FA59A;
+  --green2:  #5E7F75;
+
+  /* Text colors */
+  --brown:   #1C2420;
+  --brown2:  #34453E;
+  --gray:    #6C7A74;
+  --radius:  18px;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Fixed nav + notch: in-page anchors land below the bar */
+  scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px) + 8px);
+  }
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible {
+  opacity: 1;
+  transform: none;
+}
+.d1 { transition-delay: 0.05s; }
+.d2 { transition-delay: 0.15s; }
+.d3 { transition-delay: 0.25s; }
+.d4 { transition-delay: 0.35s; }
+
+/* ── BACK TO TOP ── */
+#back-to-top {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px) + 12px);
+  right: max(16px, env(safe-area-inset-right, 0px) + 12px);
+  width: 50px; height: 50px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(47,63,56,0.35);
+  transition: opacity 0.3s, transform 0.2s, background 0.2s;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#back-to-top.show { opacity: 1; pointer-events: all; }
+#back-to-top:hover { background: var(--orange2); transform: translateY(-4px) scale(1.05); }
+
+/* ── SECTION SHARED ── */
+section { padding: 90px 5%; }
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--warm);
+  border: 1.5px solid rgba(0,0,0,0.08);
+  color: var(--brown2);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.section-tag svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.section-title {
+  font-family: 'DM Sans', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: var(--brown);
+  margin-bottom: 14px;
+}
+.section-title span { color: var(--orange); }
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--gray);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 50px;
+}
+
+/* ── RESPONSIVE (global breakpoints used by multiple sections) ── */
+@media (max-width: 900px) {
+  section { padding: 72px max(5%, 16px) 64px; }
+}
+
+@media (max-width: 480px) {
+  section { padding: 56px max(4%, 14px) 48px; }
+
+  .section-sub {
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-size: clamp(1.55rem, 6.5vw, 2.2rem);
+  }
+}
+

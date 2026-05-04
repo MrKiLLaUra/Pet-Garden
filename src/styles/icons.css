@@ -1,0 +1,71 @@
+/* Lucide icon alignment helpers */
+.icon-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  vertical-align: middle;
+}
+
+.icon-inline svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.icon-btn svg {
+  flex-shrink: 0;
+}
+
+.hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.hero-meta-item svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.hero-service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brown2);
+}
+
+.hero-chip svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.star-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: #b45309;
+}
+
+.star-row--lg {
+  gap: 2px;
+}
+
+.star-row svg {
+  flex-shrink: 0;
+}
