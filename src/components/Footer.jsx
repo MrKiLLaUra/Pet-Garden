@@ -1,83 +1,113 @@
-import { Heart, LayoutGrid, PawPrint, Phone } from 'lucide-react'
+import { SITE } from '../lib/site.js'
+import { Paw, GlyphStar } from './illustrations/Illustrations.jsx'
 import '../styles/components/Footer.css'
+
+// Absolute fragment URLs so the links also work from /privacy and /cookies.
+const NAV = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#about', label: 'Our story' },
+  { href: '/#gallery', label: 'Gallery' },
+  { href: '/#reviews', label: 'Reviews' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/#contact', label: 'Find us' },
+]
 
 export default function Footer() {
   return (
-    <>
-      <footer>
-        <div className="footer-top">
-          <div className="footer-brand">
-            <a href="#hero" className="nav-logo">
-              <PawPrint size={20} strokeWidth={2} aria-hidden />
-              Pet Garden
-            </a>
-            <p>
-              Your trusted pet store and grooming salon in Germasogeia, Limassol,
-              Cyprus.
-            </p>
-          </div>
-
-          <div className="footer-links">
-            <h4>
-              <LayoutGrid size={16} strokeWidth={2} aria-hidden />
-              Services
-            </h4>
-            <ul>
-              <li>
-                <a href="#services">Grooming &amp; Styling</a>
-              </li>
-              <li>
-                <a href="#services">Dog &amp; Cat Baths</a>
-              </li>
-              <li>
-                <a href="#services">Pet Hotel</a>
-              </li>
-              <li>
-                <a href="#services">Pet Shop</a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer-links">
-            <h4>
-              <Phone size={16} strokeWidth={2} aria-hidden />
-              Contact
-            </h4>
-            <ul>
-              <li>
-                <a href="tel:+35725212254">+357 25 212254</a>
-              </li>
-              <li>
-                <a href="#">Facebook Page</a>
-              </li>
-              <li>
-                <a href="#contact">Find Us</a>
-              </li>
-            </ul>
-          </div>
+    <footer className="footer">
+      <div className="footer-scallop scallop-up" aria-hidden="true" />
+      <div className="wrap footer-inner">
+        <div className="footer-brand-col">
+          <a href="#top" className="footer-brand">
+            <span className="footer-mark" aria-hidden="true">
+              <Paw className="footer-paw" />
+            </span>
+            Pet Garden
+          </a>
+          <p className="footer-blurb">
+            Family-run pet shop and grooming salon on Akarnanias street,
+            Germasogeia — looking after Limassol&apos;s pets since {SITE.since}.
+          </p>
+          <a
+            className="footer-rating"
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="footer-stars" aria-hidden="true">
+              {Array.from({ length: 5 }, (_, i) => (
+                <GlyphStar key={i} className="footer-star" />
+              ))}
+            </span>
+            {SITE.rating.score} from {SITE.rating.count} Google reviews
+          </a>
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copy-line">
-            <span>
-              © 2026 Pet Garden · Akarnanias 4, Germasogeia 4042, Cyprus · Made with
-              care for pets everywhere
-            </span>
-            <Heart size={14} strokeWidth={2} aria-hidden />
-          </p>
-          <p className="footer-built-by">
+        <nav className="footer-col" aria-label="Footer">
+          <h4 className="footer-heading">On this page</h4>
+          <ul>
+            {NAV.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="footer-col" aria-label="Contact details">
+          <h4 className="footer-heading">Say hello</h4>
+          <ul>
+            <li>
+              <a href={SITE.phoneHref}>{SITE.phone}</a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
+            <li>
+              <a href={SITE.socials.facebook} target="_blank" rel="noreferrer">
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a href={SITE.socials.instagram} target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+            </li>
+          </ul>
+          <h4 className="footer-heading footer-heading-gap">Hours</h4>
+          <ul>
+            <li>Mon – Sat · 9:00 – 18:00</li>
+            <li>Sunday · closed</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="wrap footer-bottom">
+        <p>
+          © {new Date().getFullYear()} Pet Garden · {SITE.address.full}
+        </p>
+        <div className="footer-bottom-right">
+          <a className="footer-legal-link" href="/privacy">
+            Privacy Policy
+          </a>
+          <a className="footer-legal-link" href="/cookies">
+            Cookie Policy
+          </a>
+          <button
+            type="button"
+            className="footer-cookie-btn"
+            onClick={() => window.dispatchEvent(new Event('pg:cookie-settings'))}
+          >
+            Cookie preferences
+          </button>
+          <p className="footer-built">
             Built by{' '}
-            <a
-              className="footer-built-by-link"
-              href="https://limen-studios.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://limen-studios.vercel.app" target="_blank" rel="noreferrer">
               Limen Studio
             </a>
           </p>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   )
 }

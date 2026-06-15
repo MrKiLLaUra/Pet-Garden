@@ -6,31 +6,60 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#F7F7F2" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>Pet Garden — Pet Store & Grooming · Limassol, Cyprus</title>
+    <meta name="theme-color" content="#1F3D2B" />
+    <!-- Update if the final domain differs (also: sitemap.xml, robots.txt) -->
+    <link rel="canonical" href="https://petgarden.cy/" />
+    <title>Pet Garden — Pet Shop & Grooming in Germasogeia, Limassol</title>
     <meta
       name="description"
-      content="Pet Garden in Germasogeia, Limassol — pet store, grooming, pet hotel, and everything your pets need."
+      content="Family-run pet shop in Germasogeia, Limassol since 2016. Dog & cat grooming and a properly stocked shop. Mon–Sat 9:00–18:00."
     />
-    <meta name="keywords" content="pet store Limassol, pet grooming Limassol, pet hotel Limassol" />
 
     <!-- Open Graph (link previews) -->
-    <meta property="og:title" content="Pet Garden — Pet Store & Grooming · Limassol, Cyprus" />
+    <meta property="og:title" content="Pet Garden — Pet Shop & Grooming in Limassol" />
     <meta
       property="og:description"
-      content="Pet store, grooming, and pet hotel in Germasogeia, Limassol. Visit us or get in touch."
+      content="Family-run pet shop in Germasogeia since 2016. Grooming and a properly stocked shop. Mon–Sat 9:00–18:00."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og.svg" />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og.png" />
 
-    <!-- Basic branding -->
     <link rel="icon" href="/favicon.svg" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=DM+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts are self-hosted via @fontsource (see src/main.jsx) — no
+         third-party font CDN, so no visitor IPs leave the site for fonts. -->
+
+    <!-- Structured data: local business -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "PetStore",
+        "name": "Pet Garden",
+        "telephone": "+357 25 212254",
+        "email": "hello@petgarden.cy",
+        "foundingDate": "2016",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Akarnanias 4",
+          "addressLocality": "Germasogeia, Limassol",
+          "postalCode": "4042",
+          "addressCountry": "CY"
+        },
+        "openingHours": "Mo-Sa 09:00-18:00",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "167"
+        }
+      }
+    </script>
+    <!-- Google Analytics is NOT loaded here on purpose: it is injected by
+         the cookie banner (src/components/CookieBanner.jsx) only after the
+         visitor accepts. Set your GA4 id in src/lib/site.js (gaId). -->
   </head>
   <body>
     <div id="root"></div>

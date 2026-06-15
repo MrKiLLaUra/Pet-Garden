@@ -1,0 +1,43 @@
+.wa-fab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px) + 12px);
+  bottom: max(18px, env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 58px;
+  padding: 0 17px;
+  border-radius: 999px;
+  background: #23A455;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.97rem;
+  box-shadow: 0 8px 22px rgba(31, 61, 43, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.wa-fab:hover {
+  background: #1E8F4A;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(31, 61, 43, 0.4);
+}
+
+.wa-fab-icon { width: 26px; height: 26px; flex-shrink: 0; }
+
+.wa-fab-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.3s ease, margin-left 0.3s ease;
+}
+.wa-fab:hover .wa-fab-label,
+.wa-fab:focus-visible .wa-fab-label {
+  max-width: 130px;
+  margin-left: 10px;
+}
+
+@media (max-width: 600px) {
+  .wa-fab { height: 54px; padding: 0 15px; }
+}
